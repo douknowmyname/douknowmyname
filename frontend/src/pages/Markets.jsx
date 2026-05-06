@@ -27,15 +27,22 @@ export default function Markets() {
       try {
         const { data } = await api.get(`/market/stock/quote?symbol=${row.symbol}`);
         map[row.symbol] = data;
-      } catch (_e) { map[row.symbol] = { error: true }; }
+      } catch (e) {
+        console.error(`quote failed for ${row.symbol}`, e);
+        map[row.symbol] = { error: true };
+      }
     }
     setQuotes(map);
     setLoadingQuotes(false);
   };
 
   const loadGold = async () => {
-    try { const { data } = await api.get("/market/gold?currency=usd"); setGold(data); }
-    catch (_e) {}
+    try {
+      const { data } = await api.get("/market/gold?currency=usd");
+      setGold(data);
+    } catch (e) {
+      console.error("gold fetch failed", e);
+    }
   };
 
   useEffect(() => { loadWatch(); loadGold(); }, []);

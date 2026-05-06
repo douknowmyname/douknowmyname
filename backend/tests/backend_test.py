@@ -8,8 +8,9 @@ import requests
 BASE_URL = os.environ.get("REACT_APP_BACKEND_URL", "https://wealth-builder-1242.preview.emergentagent.com").rstrip("/")
 API = f"{BASE_URL}/api"
 
-ADMIN_EMAIL = "admin@wealthos.io"
-ADMIN_PASSWORD = "Admin@12345"
+ADMIN_EMAIL = os.environ.get("ADMIN_EMAIL", "admin@wealthos.io")
+ADMIN_PASSWORD = os.environ.get("ADMIN_PASSWORD", "Admin@12345")
+TEST_USER_PASSWORD = os.environ.get("TEST_USER_PASSWORD", "TestUser@123")
 
 
 # ---------- fixtures ----------
@@ -27,7 +28,7 @@ def new_user():
     """Register a fresh test user."""
     unique = uuid.uuid4().hex[:8]
     email = f"test_user_{unique}@example.com"
-    password = "TestUser@123"
+    password = TEST_USER_PASSWORD
     r = requests.post(f"{API}/auth/register",
                       json={"name": "Test User", "email": email, "password": password},
                       timeout=20)

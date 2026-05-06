@@ -32,7 +32,9 @@ export default function Dashboard() {
         setSummary(sm.data);
         setTransactions(tx.data);
         setGold(g.data);
-      } catch (e) { /* ignore */ }
+      } catch (e) {
+        console.error("dashboard load failed", e);
+      }
     })();
   }, []);
 
@@ -144,8 +146,8 @@ export default function Dashboard() {
                   stroke="#050505"
                   strokeWidth={2}
                 >
-                  {allocationData.map((d, i) => (
-                    <Cell key={i} fill={COLORS[d.key] || "#666"} />
+                  {pieData.map((d) => (
+                    <Cell key={d.key} fill={COLORS[d.key] || "#666"} />
                   ))}
                 </Pie>
                 <Tooltip contentStyle={{ background: "#111", border: "1px solid #27272a" }} />

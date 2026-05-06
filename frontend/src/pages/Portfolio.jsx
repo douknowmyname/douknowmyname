@@ -102,7 +102,7 @@ export default function Portfolio() {
               <ResponsiveContainer width="100%" height={240}>
                 <PieChart>
                   <Pie data={pieData} dataKey="value" cx="50%" cy="50%" innerRadius={60} outerRadius={95} stroke="#050505" strokeWidth={2}>
-                    {pieData.map((d, i) => <Cell key={i} fill={COLORS[d.key]} />)}
+                    {pieData.map((d) => <Cell key={d.key} fill={COLORS[d.key]} />)}
                   </Pie>
                   <Tooltip contentStyle={{ background: "#111", border: "1px solid #27272a" }} />
                 </PieChart>

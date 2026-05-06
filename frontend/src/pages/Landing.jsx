@@ -79,12 +79,12 @@ export default function Landing() {
       <section className="max-w-7xl mx-auto px-6 pb-24">
         <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-4">
           {[
-            { icon: ShieldCheck, title: "Risk profiling", body: "Typeform-style questionnaire scores you 0–100 and classifies your appetite." },
-            { icon: PieChart,    title: "Smart allocation", body: "Gold, stocks, mutual funds, and insurance — diversified by ML rules." },
-            { icon: LineChart,   title: "Live prices", body: "Real-time stock quotes via Alpha Vantage and gold via CoinGecko." },
-            { icon: Target,      title: "Goal simulator", body: "Compound growth projections for retirement, home, education." },
-          ].map((f, i) => (
-            <div key={i} className="card-flat p-6" data-testid={`feature-${i}`}>
+            { key: "risk-profiling", icon: ShieldCheck, title: "Risk profiling", body: "Typeform-style questionnaire scores you 0–100 and classifies your appetite." },
+            { key: "smart-allocation", icon: PieChart,    title: "Smart allocation", body: "Gold, stocks, mutual funds, and insurance — diversified by ML rules." },
+            { key: "live-prices",    icon: LineChart,   title: "Live prices", body: "Real-time stock quotes via Alpha Vantage and gold via CoinGecko." },
+            { key: "goal-simulator", icon: Target,      title: "Goal simulator", body: "Compound growth projections for retirement, home, education." },
+          ].map((f) => (
+            <div key={f.key} className="card-flat p-6" data-testid={`feature-${f.key}`}>
               <div className="h-9 w-9 rounded-md border border-zinc-800 flex items-center justify-center mb-5">
                 <f.icon size={16} className="text-[#CCFF00]" />
               </div>

@@ -1,4 +1,4 @@
-import React, { createContext, useContext, useEffect, useState } from "react";
+import React, { createContext, useCallback, useContext, useEffect, useState } from "react";
 import { api, formatApiError } from "@/lib/api";
 
 const AuthContext = createContext(null);
@@ -7,7 +7,7 @@ export function AuthProvider({ children }) {
   const [user, setUser] = useState(null); // null = checking, false = guest
   const [loading, setLoading] = useState(true);
 
-  const bootstrap = async () => {
+  const bootstrap = useCallback(async () => {
     try {
       const { data } = await api.get("/auth/me");
       setUser(data);
@@ -16,11 +16,11 @@ export function AuthProvider({ children }) {
     } finally {
       setLoading(false);
     }
-  };
+  }, []);
 
   useEffect(() => {
     bootstrap();
-  }, []);
+  }, [bootstrap]);
 
   const login = async (email, password) => {
     try {
@@ -47,7 +47,9 @@ export function AuthProvider({ children }) {
   const logout = async () => {
     try {
       await api.post("/auth/logout");
-    } catch (_e) { /* ignore */ }
+    } catch (e) {
+      console.error("logout request failed", e);
+    }
     localStorage.removeItem("access_token");
     setUser(false);
   };
