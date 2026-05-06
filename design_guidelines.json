@@ -1,0 +1,78 @@
+{
+  "theme": "dark",
+  "archetype": "Archetype 4 (Swiss & High-Contrast)",
+  "instructions_to_main_agent": [
+    "Strictly adhere to the dark monochrome palette with stark white actions and a single acid-yellow accent for growth metrics.",
+    "Avoid typical standard Shadcn look. Remove default shadows from cards, use flat backgrounds with 1px zinc borders.",
+    "Use Outfit for text and JetBrains Mono for all numeric/financial values.",
+    "Always apply data-testid to interactive elements using kebab-case.",
+    "Use standard JavaScript (.js / .jsx) for React components, NOT TypeScript (.tsx) as per the project environment.",
+    "Implement bento grid 2.0 styling for dashboard elements (grid items with flat borders, generous internal padding)."
+  ],
+  "colors": {
+    "background": "#050505",
+    "surface": "#111111",
+    "border": "#27272A",
+    "text_primary": "#FAFAFA",
+    "text_secondary": "#A1A1AA",
+    "accent_primary": "#FFFFFF",
+    "accent_primary_text": "#050505",
+    "accent_growth": "#CCFF00",
+    "accent_decline": "#FF3B30",
+    "accent_neutral": "#0055FF"
+  },
+  "typography": {
+    "headings": {
+      "family": "Outfit, sans-serif",
+      "styling": "tracking-tight for H2/H3, tracking-tighter for H1. Maximum text-6xl for Hero."
+    },
+    "body": {
+      "family": "Outfit, sans-serif",
+      "styling": "leading-relaxed text-zinc-400"
+    },
+    "metrics_and_code": {
+      "family": "JetBrains Mono, monospace",
+      "styling": "Use for all currency, percentages, and tickers to align ledgers perfectly."
+    }
+  },
+  "spacing": {
+    "general": "Tailwind standard. Use generous p-6 or p-8 for dashboard cards.",
+    "borders": "border-collapse style or strict 1px solid #27272A gaps.",
+    "radius": "rounded-md (6px) for all surfaces to keep it sharp and architectural."
+  },
+  "components": {
+    "cards": "Flat, no drop shadow. bg-[#111111] border border-zinc-800 rounded-md.",
+    "buttons": "Sharp rounded-md edges. Primary: bg-white text-black hover:bg-zinc-200. Secondary: bg-transparent border border-zinc-800 text-white hover:border-zinc-600.",
+    "inputs": "bg-transparent border border-zinc-800 text-white focus:border-white focus:ring-1 focus:ring-white rounded-md h-12 px-4.",
+    "charts": "Recharts. Monochromatic grid #27272A. Growth lines in #CCFF00, Decline in #FF3B30. Tooltip background must be #111111 with #27272A border.",
+    "navigation": "Crystal glass header: bg-black/60 backdrop-blur-xl border-b border-white/10. Sticky z-50."
+  },
+  "layouts": {
+    "landing": "High contrast hero with kinetic typography (Outfit, 5xl). Minimalist graphic or abstract architecture background overlay.",
+    "auth": "Split-screen layout. Left: minimal login form. Right: dark architectural image.",
+    "dashboard": "Bento Grid: 12-column base. Top: Net-worth and KPIs. Middle: Large spanning Line Chart. Bottom: Transaction feed.",
+    "portfolio": "List-based ledger UI. Use monospace for values. Ensure right-alignment for all numeric columns.",
+    "markets": "Live Alpha Vantage stock grids. Ticker symbol in text-white, price in JetBrains Mono.",
+    "charts": "Dedicated analytics page. Large Radar chart for risk profile, Pie for allocation.",
+    "risk_profile": "Typeform-style single question per view, centered layout, massive typography, clear progress bar at top."
+  },
+  "motion": {
+    "hover": "Fast CSS transitions (150ms ease). Slight border color brightening (border-zinc-600) on cards.",
+    "entrance": "Staggered fade-in for bento cards using framer-motion."
+  },
+  "image_urls": [
+    {
+      "url": "https://images.unsplash.com/photo-1770816306485-862b40ecc402?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjY2NzV8MHwxfHNlYXJjaHwzfHxtaW5pbWFsaXN0JTIwbW9kZXJuJTIwYXJjaGl0ZWN0dXJlJTIwZGFya3xlbnwwfHx8fDE3NzgwNDkxNzJ8MA&ixlib=rb-4.1.0&q=85",
+      "category": "auth_background",
+      "description": "Minimalist modern architecture in dark mode. Apply as full height right-side panel background in Auth layout."
+    },
+    {
+      "url": "https://images.unsplash.com/photo-1744443232079-3300f0d9a4bb?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjY2NzV8MHwxfHNlYXJjaHwxfHxtaW5pbWFsaXN0JTIwbW9kZXJuJTIwYXJjaGl0ZWN0dXJlJTIwZGFya3xlbnwwfHx8fDE3NzgwNDkxNzJ8MA&ixlib=rb-4.1.0&q=85",
+      "category": "hero_background",
+      "description": "Abstract circular staircase, deep shadow. Use for Landing page hero background with a heavy overlay (e.g., bg-black/80)."
+    }
+  ],
+  "accessibility": {
+    "testing": "All interactive and key informational elements MUST include a data-testid attribute in kebab-case format."
+  }
+}
