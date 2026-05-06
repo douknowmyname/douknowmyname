@@ -146,7 +146,7 @@ export default function Dashboard() {
                   stroke="#050505"
                   strokeWidth={2}
                 >
-                  {pieData.map((d) => (
+                  {allocationData.map((d) => (
                     <Cell key={d.key} fill={COLORS[d.key] || "#666"} />
                   ))}
                 </Pie>
