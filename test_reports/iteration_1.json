@@ -1,0 +1,47 @@
+{
+  "summary": "Full-stack review of WealthOS. Backend: 27/27 pytest cases passed covering auth (admin+user register/login/me/cookies), profile, recommendations (Claude advice generated), transactions CRUD+summary, goals, market (Alpha Vantage quote+search, CoinGecko gold), watchlist, analytics overview, and 401 protection on 9 protected endpoints. Frontend: Landing renders with polished dark theme + CTA; /register works and redirects to /onboarding; Dashboard sidebar and widgets render (KPIs, Risk score, Allocation panel, Cash-flow chart, Live Gold $4,649.77 + AI Advisor); all named routes load for an authenticated user.",
+  "backend_issues": {
+    "critical": [],
+    "minor": [
+      {"endpoint": "/api/auth/register", "issue": "Pydantic EmailStr rejects '.test' TLD as reserved — not a backend bug, just a test-writing caveat. Use example.com domains."},
+      {"endpoint": "CORS middleware", "issue": "allow_origins includes FRONTEND_URL plus 'http://localhost:3000'. The default FRONTEND_URL fallback '*' combined with allow_credentials=True is technically invalid per CORS spec — if FRONTEND_URL env var were unset the browser would reject credentialed requests. Currently fine because FRONTEND_URL is set."}
+    ]
+  },
+  "frontend_issues": {
+    "ui_bugs": [
+      {"component": "Onboarding", "issue": "When multiple fields fail Pydantic validation the API error messages are concatenated into one long run-on string (e.g. 'Input should be less than or equal to 100 Input should be less than or equal to 10 Input should be less than or equal to 40'). Consider joining with ' • ' or rendering as a list.", "selector": "[data-testid=\"onboarding-error\"]", "priority": "LOW"},
+      {"component": "HTML <title>", "issue": "Page title remains 'Emergent | Fullstack App' — should be 'WealthOS' for branding.", "selector": "document.title", "priority": "LOW"}
+    ],
+    "integration_issues": [],
+    "design_issues": [
+      {"screen": "Landing / Dashboard", "issues": ["Design is clean, modern minimal dark theme — strong contrast, good typography, no layout issues observed at 1920×1080."]}
+    ]
+  },
+  "test_report_links": [
+    "/app/backend/tests/backend_test.py",
+    "/app/test_reports/pytest/pytest_results.xml"
+  ],
+  "action_items": [
+    "Optional: format multi-error validation responses on onboarding error banner (split bullet list).",
+    "Optional: set document.title to 'WealthOS' in /app/frontend/public/index.html.",
+    "No functional fixes required — all backend endpoints and core UI flows work."
+  ],
+  "critical_code_review_comments": [
+    "Auth: bcrypt hash format verified ($2b$), httpOnly+secure+samesite=none cookies set, Bearer fallback supported, brute-force lockout (5 fails / 15 min) implemented, seed_admin rehashes password on mismatch — good.",
+    "Recommendations: /api/recommendations/generate successfully called Claude Sonnet 4.5 via emergentintegrations and returned >30-char advice. LLM fallback path present.",
+    "Market: 60s in-memory TTL cache is a single dict without a lock — fine for single-worker uvicorn; note for multi-worker deploy it becomes per-worker and effectively reduces cache hit rate.",
+    "server.py 475 lines — under 700 threshold but growing; could split into routers/ per resource for maintainability.",
+    "Transactions list query uses sort on created_at (indexed) — good. Summary endpoint loads up to 1000 txs into memory; fine for an MVP, consider aggregation pipeline if scaling."
+  ],
+  "updated_files": [
+    "/app/backend/tests/backend_test.py (created)",
+    "/app/test_reports/pytest/pytest_results.xml (generated)"
+  ],
+  "success_rate": {"backend": "100% (27/27 pytest)", "frontend": "~90% — register + onboarding entry + dashboard + nav verified; deep per-page interactions (add-transaction/goal form etc.) not fully automated but routes render without console errors"},
+  "test_credentials": "Admin: admin@wealthos.io / Admin@12345. Test users auto-created per run with pattern test_user_<hex>@example.com / TestUser@123.",
+  "seed_data_creation": "Pytest creates a fresh random user per session (test_user_<uuid>@example.com). Admin seeded automatically at backend startup.",
+  "retest_needed": false,
+  "main_agent_can_self_test": true,
+  "context_for_next_testing_agent": "Pytest suite at /app/backend/tests/backend_test.py covers auth/profile/recommendations/transactions/goals/market/watchlist/analytics/auth-protection. Uses BASE_URL from REACT_APP_BACKEND_URL env. Only note: avoid *.test email TLDs (Pydantic rejects). Alpha Vantage IBM quote returned >0; if rate-limited the test auto-skips via soft-check on 'note' field. Frontend routes /, /register, /login, /onboarding, /dashboard, /portfolio, /transactions, /goals, /markets, /analytics, /profile all rendered. data-testids are available on auth forms (register-name/email/password) and onboarding (onboarding-next/back/progress/error and q-<key>-<value> for choices).",
+  "rca_of_the_issue": "No critical bugs found. The two minor UI observations (error string concatenation, stale HTML title) are cosmetic and do not block any functionality."
+}
