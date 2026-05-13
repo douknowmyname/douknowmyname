@@ -26,7 +26,7 @@ export default function Dashboard() {
           api.get("/analytics/overview"),
           api.get("/transactions/summary"),
           api.get("/transactions?limit=6"),
-          api.get("/market/gold?currency=usd"),
+          api.get("/market/gold?currency=inr"),
         ]);
         setOverview(ov.data);
         setSummary(sm.data);
@@ -205,7 +205,7 @@ export default function Dashboard() {
         <div className="card-flat p-6 flex flex-col gap-4" data-testid="gold-card">
           <div className="text-[11px] uppercase tracking-[0.2em] text-zinc-500">Live · Gold</div>
           <div className="text-4xl tabular font-semibold">
-            ${Number(gold?.price || 0).toLocaleString("en-US", { maximumFractionDigits: 2 })}
+            {inr(gold?.price || 0)}
           </div>
           <div className={`text-sm tabular ${(gold?.change_24h || 0) >= 0 ? "text-growth" : "text-decline"}`}>
             {(gold?.change_24h >= 0 ? "▲" : "▼")} {Math.abs(gold?.change_24h || 0).toFixed(2)}% · 24h

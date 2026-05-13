@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import AppShell from "@/components/AppShell";
 import SectionTitle from "@/components/SectionTitle";
-import { api, formatApiError } from "@/lib/api";
+import { api, inr, formatApiError } from "@/lib/api";
 import { Search, Plus, Trash2, RefreshCw } from "lucide-react";
 
 export default function Markets() {
@@ -37,13 +37,13 @@ export default function Markets() {
   };
 
   const loadGold = async () => {
-    try {
-      const { data } = await api.get("/market/gold?currency=usd");
-      setGold(data);
-    } catch (e) {
-      console.error("gold fetch failed", e);
-    }
-  };
+  try {
+    const { data } = await api.get("/market/gold?currency=inr");
+    setGold(data);
+  } catch (err) {
+    console.error("Error loading gold data:", err);
+  }
+};
 
   useEffect(() => { loadWatch(); loadGold(); }, []);
 
@@ -81,7 +81,7 @@ export default function Markets() {
         <div className="card-flat p-6 md:col-span-1" data-testid="gold-widget">
           <div className="text-[11px] uppercase tracking-[0.2em] text-zinc-500">Gold (PAXG)</div>
           <div className="text-4xl tabular mt-2 font-semibold">
-            ${Number(gold?.price || 0).toLocaleString("en-US", { maximumFractionDigits: 2 })}
+            {inr(gold?.price || 0)}
           </div>
           <div className={`text-sm tabular mt-1 ${(gold?.change_24h || 0) >= 0 ? "text-growth" : "text-decline"}`}>
             {(gold?.change_24h >= 0 ? "▲" : "▼")} {Math.abs(gold?.change_24h || 0).toFixed(2)}% · 24h
